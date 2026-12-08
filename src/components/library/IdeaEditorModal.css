@@ -1,0 +1,552 @@
+/* ========================================
+   MODAL OVERLAY
+======================================== */
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(17, 24, 39, 0.5);
+    backdrop-filter: blur(5px);
+}
+
+/* ========================================
+   NORMAL MODAL
+======================================== */
+
+.idea-editor-modal {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 850px;
+    max-height: 92vh;
+    overflow: hidden;
+    background: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 18px;
+    box-shadow: 0 24px 70px rgba(0, 0, 0, 0.16);
+}
+
+.idea-editor-modal form {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 0;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.idea-editor-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 28px 32px;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.editor-eyebrow {
+    display: block;
+    margin-bottom: 8px;
+    color: #6366f1;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.8px;
+}
+
+.idea-editor-header h2 {
+    margin: 0;
+    color: #1e293b;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: -0.6px;
+}
+
+.idea-editor-header p {
+    margin: 7px 0 0;
+    color: #89919f;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.editor-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-shrink: 0;
+}
+
+.modal-action-btn,
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    color: #64748b;
+    background: transparent;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.modal-action-btn:hover {
+    color: #4f46e5;
+    background: #eef2ff;
+}
+
+.modal-close:hover {
+    color: #1e293b;
+    background: #f1f5f9;
+}
+
+.modal-action-btn:focus-visible,
+.modal-close:focus-visible {
+    outline: 2px solid #6366f1;
+    outline-offset: 2px;
+}
+
+/* ========================================
+   EDITOR BODY
+======================================== */
+
+.idea-editor-body {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    padding: 28px 32px 32px;
+    overflow-y: auto;
+    min-height: 0;
+}
+
+/* ========================================
+   WRITING PAGE - NORMAL MODE
+======================================== */
+
+.idea-editor-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+}
+
+/* Title */
+
+.idea-title-wrapper {
+    padding-bottom: 12px;
+    border-bottom: 1.5px solid #d1d5db;
+    transition: border-color 0.2s ease;
+}
+
+.idea-title-wrapper:focus-within {
+    border-color: #6366f1;
+}
+
+.idea-title-input {
+    width: 100%;
+    padding: 5px 0;
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.7px;
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.idea-title-input::placeholder {
+    color: #b6bdc8;
+    font-weight: 500;
+}
+
+/* Script */
+
+.idea-script-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 350px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.idea-script-wrapper:focus-within {
+    border: none;
+    box-shadow: none;
+}
+
+.idea-script-heading {
+    display: none;
+}
+
+.idea-script-input {
+    flex: 1;
+    width: 100%;
+    min-height: 320px;
+    padding: 0;
+    color: #374151;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 15px;
+    line-height: 1.9;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: vertical;
+}
+
+.idea-script-input::placeholder {
+    color: #b6bdc8;
+    font-style: italic;
+}
+
+/* ========================================
+   FOOTER
+======================================== */
+
+.idea-editor-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    padding: 18px 32px;
+    background: #ffffff;
+    border-top: 1px solid #e5e7eb;
+}
+
+.idea-status-select select {
+    min-width: 135px;
+    padding: 11px 13px;
+    color: #374151;
+    font-family: inherit;
+    font-size: 13px;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    outline: none;
+    cursor: pointer;
+}
+
+.idea-status-select select:focus {
+    border-color: #6366f1;
+}
+
+.idea-editor-footer .cancel-btn,
+.idea-editor-footer .save-btn {
+    padding: 11px 17px;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.idea-editor-footer .cancel-btn {
+    color: #374151;
+    background: #ffffff;
+    border: 1px solid #d1d5db;
+}
+
+.idea-editor-footer .cancel-btn:hover {
+    background: #f9fafb;
+}
+
+.idea-editor-footer .save-btn {
+    color: #ffffff;
+    background: #6366f1;
+    border: 1px solid #6366f1;
+}
+
+.idea-editor-footer .save-btn:hover {
+    background: #4f46e5;
+}
+
+.idea-editor-footer .delete-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-right: auto;
+    padding: 10px 14px;
+    border: 1px solid #fecaca;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #dc2626;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.idea-editor-footer .delete-btn:hover {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+/* ========================================
+   FULLSCREEN WORKSPACE
+======================================== */
+
+.modal-overlay.fullscreen-overlay {
+    padding: 0;
+    align-items: stretch;
+    justify-content: stretch;
+    background: #29252b;
+    backdrop-filter: none;
+}
+
+.idea-editor-modal.fullscreen {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: #29252b;
+    box-shadow: none;
+}
+
+/* Fullscreen header */
+
+.idea-editor-modal.fullscreen .idea-editor-header {
+    flex-shrink: 0;
+    padding: 14px 28px;
+    background: #29252b;
+    border-bottom: 1px solid #454047;
+}
+
+.idea-editor-modal.fullscreen .idea-editor-header h2 {
+    color: #ffffff;
+    font-size: 16px;
+}
+
+.idea-editor-modal.fullscreen .idea-editor-header p,
+.idea-editor-modal.fullscreen .editor-eyebrow {
+    display: none;
+}
+
+.idea-editor-modal.fullscreen .modal-close,
+.idea-editor-modal.fullscreen .modal-action-btn {
+    color: #d1cbd2;
+}
+
+.idea-editor-modal.fullscreen .modal-close:hover,
+.idea-editor-modal.fullscreen .modal-action-btn:hover {
+    color: #ffffff;
+    background: #454047;
+}
+
+/* Fullscreen form */
+
+.idea-editor-modal.fullscreen form {
+    flex: 1;
+    min-height: 0;
+    overflow: hidden;
+}
+
+/* Fullscreen canvas */
+
+.idea-editor-modal.fullscreen .idea-editor-body {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    align-items: center;
+    padding: 35px 20px;
+    background: #29252b;
+}
+
+/* White document page */
+
+.idea-editor-modal.fullscreen .idea-editor-page {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    width: 100%;
+    max-width: 795px;
+    min-height: 100%;
+    padding: 65px 75px;
+    background: #ffffff;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.2);
+}
+
+/* Fullscreen title */
+
+.idea-editor-modal.fullscreen .idea-title-wrapper {
+    padding-bottom: 0;
+    border: none;
+}
+
+.idea-editor-modal.fullscreen .idea-title-input {
+    font-family: Arial, sans-serif;
+    font-size: 29px;
+    font-weight: 600;
+    color: #171717;
+}
+
+/* Fullscreen script */
+
+.idea-editor-modal.fullscreen .idea-script-wrapper {
+    flex: 1;
+    min-height: 500px;
+    padding: 0;
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.idea-editor-modal.fullscreen .idea-script-wrapper:focus-within {
+    border: none;
+    box-shadow: none;
+}
+
+.idea-editor-modal.fullscreen .idea-script-heading {
+    display: none;
+}
+
+.idea-editor-modal.fullscreen .idea-script-input {
+    flex: 1;
+    min-height: 500px;
+    padding: 0;
+    font-family: Georgia, 'Times New Roman', serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #222222;
+    background: transparent;
+    border: none;
+    outline: none;
+    resize: none;
+}
+
+/* Fullscreen footer */
+
+.idea-editor-modal.fullscreen .idea-editor-footer {
+    flex-shrink: 0;
+    padding: 12px 28px;
+    background: #29252b;
+    border-top: 1px solid #454047;
+}
+
+.idea-editor-modal.fullscreen .idea-editor-footer .cancel-btn {
+    color: #d1cbd2;
+    background: transparent;
+    border-color: #625b65;
+}
+
+.idea-editor-modal.fullscreen .idea-editor-footer .cancel-btn:hover {
+    color: #ffffff;
+    background: #454047;
+}
+
+.idea-editor-modal.fullscreen .idea-status-select select {
+    color: #ffffff;
+    background: #454047;
+    border-color: #625b65;
+}
+
+.idea-editor-modal.fullscreen .idea-editor-footer .delete-btn {
+    background: transparent;
+    border-color: #8f4545;
+    color: #fca5a5;
+}
+
+.idea-editor-modal.fullscreen .idea-editor-footer .delete-btn:hover {
+    background: #453034;
+}
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+    .modal-overlay {
+        padding: 10px;
+    }
+
+    .idea-editor-modal {
+        max-height: 95vh;
+        border-radius: 13px;
+    }
+
+    .idea-editor-header {
+        padding: 20px;
+    }
+
+    .idea-editor-header h2 {
+        font-size: 21px;
+    }
+
+    .idea-editor-body {
+        padding: 20px;
+        gap: 22px;
+    }
+
+    .idea-title-input {
+        font-size: 22px;
+    }
+
+    .idea-script-wrapper {
+        min-height: 300px;
+        padding: 17px;
+    }
+
+    .idea-script-input {
+        min-height: 240px;
+    }
+
+    .idea-editor-footer {
+        flex-wrap: wrap;
+        padding: 14px 18px;
+    }
+
+    .idea-editor-footer .delete-btn {
+        margin-right: auto;
+    }
+
+    .idea-status-select select {
+        min-width: 110px;
+    }
+
+    /* Mobile fullscreen */
+
+    .idea-editor-modal.fullscreen .idea-editor-header {
+        padding: 12px 16px;
+    }
+
+    .idea-editor-modal.fullscreen .idea-editor-body {
+        padding: 15px 10px;
+    }
+
+    .idea-editor-modal.fullscreen .idea-editor-page {
+        padding: 35px 22px;
+    }
+
+    .idea-editor-modal.fullscreen .idea-title-input {
+        font-size: 23px;
+    }
+
+    .idea-editor-modal.fullscreen .idea-editor-footer {
+        padding: 12px;
+        gap: 7px;
+    }
+
+    .idea-editor-modal.fullscreen .idea-editor-footer .cancel-btn,
+    .idea-editor-modal.fullscreen .idea-editor-footer .save-btn {
+        padding: 10px 12px;
+    }
+}

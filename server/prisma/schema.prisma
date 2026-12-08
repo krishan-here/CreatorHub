@@ -1,0 +1,100 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String?
+  email        String   @unique
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
+
+model Idea {
+  id          String    @id @default(uuid())
+  title       String
+  description String?
+  script      String?
+  status      IdeaStatus @default(IDEA)
+
+  media       Media[]
+  contents    Content[]
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Media {
+  id        String   @id @default(uuid())
+  ideaId    String
+  fileUrl   String
+  type      MediaType
+  fileName  String?
+  mimeType  String?
+  fileSize  BigInt?
+
+  idea      Idea     @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+
+  createdAt DateTime @default(now())
+}
+
+model Content {
+  id          String   @id @default(uuid())
+  ideaId      String
+  platform    Platform
+  status      PublishStatus @default(DRAFT)
+
+  title       String?
+  description String?
+  tags        String?
+  caption     String?
+  hashtags    String?
+
+  scheduledAt DateTime?
+  publishedAt DateTime?
+  publishedUrl String?
+
+  idea        Idea     @relation(fields: [ideaId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@unique([ideaId, platform])
+}
+enum IdeaStatus {
+  IDEA
+  SCRIPT
+  SHOOTING
+  EDITING
+  READY
+}
+
+enum MediaType {
+  VIDEO
+  THUMBNAIL
+}
+
+enum Platform {
+  YOUTUBE
+  INSTAGRAM
+  FACEBOOK
+}
+
+enum PublishStatus {
+  DRAFT
+  SCHEDULED
+  PROCESSING
+  PUBLISHED
+  FAILED
+}

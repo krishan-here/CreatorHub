@@ -1,0 +1,16 @@
+
+src/generated/prisma
+
+# Uploaded media
+uploads/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+
+# Build output
+dist/

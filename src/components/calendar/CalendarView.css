@@ -1,0 +1,163 @@
+.calendar-event-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 100%;
+    min-width: 0;
+    padding: 6px 7px;
+    overflow: hidden;
+    box-sizing: border-box;
+}
+
+.calendar-event-heading {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+}
+
+.calendar-event-heading svg {
+    flex-shrink: 0;
+    font-size: 13px;
+}
+
+.calendar-event-time {
+    color: #64748b;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1;
+}
+
+.calendar-event-title {
+    color: #1e293b;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   PLATFORM ICON COLOURS
+========================================= */
+
+.calendar-event-content.youtube svg {
+    color: #ef4444;
+}
+
+.calendar-event-content.instagram svg {
+    color: #d9468f;
+}
+
+.calendar-event-content.facebook svg {
+    color: #3b82f6;
+}
+
+
+/* =========================================
+   MORE EVENTS LINK
+========================================= */
+
+.calendar-container .fc .fc-daygrid-more-link {
+    display: inline-block;
+    margin: 3px 5px;
+    color: #64748b;
+    font-size: 11px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.calendar-container .fc .fc-daygrid-more-link:hover {
+    color: #2563eb;
+}
+
+
+/* =========================================
+   WEEK VIEW
+========================================= */
+
+.calendar-container .fc .fc-timegrid-slot {
+    height: 48px;
+}
+
+.calendar-container .fc .fc-timegrid-slot-label {
+    color: #94a3b8;
+    font-size: 11px;
+}
+
+.calendar-container .fc .fc-timegrid-axis-cushion {
+    color: #64748b;
+    font-size: 11px;
+}
+
+.calendar-container .fc .fc-timegrid-event {
+    border-radius: 7px !important;
+    overflow: hidden;
+}
+
+.calendar-container .fc .fc-timegrid-event .fc-event-main {
+    padding: 3px;
+}
+
+
+/* =========================================
+   EVENT PREVIEW
+========================================= */
+
+.event-preview-wrapper {
+    max-width: 300px;
+    filter: drop-shadow(0 8px 20px rgba(15, 23, 42, 0.12));
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+    .calendar-container {
+        padding: 12px;
+        border-radius: 12px;
+    }
+
+    .calendar-container .fc .fc-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        margin-bottom: 18px;
+    }
+
+    .calendar-container .fc .fc-toolbar-title {
+        font-size: 18px;
+    }
+
+    .calendar-container .fc .fc-daygrid-day-frame {
+        min-height: 100px;
+    }
+
+    .calendar-container .fc .fc-daygrid-day-number {
+        padding: 7px;
+        font-size: 11px;
+    }
+
+    .calendar-event-content {
+        gap: 3px;
+        padding: 4px;
+    }
+
+    .calendar-event-title {
+        font-size: 10px;
+    }
+
+    .calendar-event-time {
+        font-size: 9px;
+    }
+}
+
+
+
+/* =========================================
+   FIX EVENT COLOURS
+========================================= */
