@@ -13,7 +13,13 @@ import userRoutes from './routes/users.routes.js';
 const app = express();
 
 // Security headers
-app.use(helmet());
+app.use(
+  helmet({
+    crossOriginResourcePolicy: {
+      policy: 'cross-origin',
+    },
+  }),
+);
 
 // Allow frontend to communicate with backend
 app.use(
