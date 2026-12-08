@@ -4,7 +4,7 @@ import {
   getAllIdea as getAllIdeaService,
   getIdeaById as getIdeaByIdService,
   updateIdea as updateIdeaService,
-} from '../services/Idea.service.js';
+} from '../services/idea.service.js';
 
 import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
