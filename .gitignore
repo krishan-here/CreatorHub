@@ -40,3 +40,4 @@ server/src/generated/prisma/
 
 # OS files
 .DS_Store
+pendingTask.txt

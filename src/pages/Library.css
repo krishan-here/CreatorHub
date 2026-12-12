@@ -79,6 +79,127 @@
     color: #9ca3af;
 }
 
+/* Skeleton Loading */
+
+.skeleton {
+    background: linear-gradient(90deg,
+            #f0f1f3 25%,
+            #e5e7eb 50%,
+            #f0f1f3 75%);
+    background-size: 200% 100%;
+    animation: skeleton-loading 1.5s ease-in-out infinite;
+    border-radius: 6px;
+}
+
+@keyframes skeleton-loading {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
+}
+
+.skeleton-title {
+    width: 190px;
+    height: 30px;
+    margin-bottom: 12px;
+}
+
+.skeleton-subtitle {
+    width: 280px;
+    height: 15px;
+}
+
+.skeleton-button {
+    width: 125px;
+    height: 42px;
+    border-radius: 8px;
+}
+
+.skeleton-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    height: 46px;
+    padding: 0 14px;
+    border: 1px solid #e5e7eb;
+    border-radius: 8px;
+    margin: 28px 0 24px;
+}
+
+.skeleton-search-icon {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+}
+
+.skeleton-search-text {
+    width: 150px;
+    height: 14px;
+}
+
+.skeleton-idea-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.skeleton-idea-card {
+    padding: 20px;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
+    background: #fff;
+}
+
+.skeleton-idea-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.skeleton-idea-title {
+    width: 35%;
+    height: 20px;
+}
+
+.skeleton-status {
+    width: 75px;
+    height: 25px;
+    border-radius: 20px;
+}
+
+.skeleton-description {
+    width: 85%;
+    height: 13px;
+    margin-bottom: 10px;
+}
+
+.skeleton-description.short {
+    width: 55%;
+}
+
+.skeleton-idea-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.skeleton-date {
+    width: 100px;
+    height: 12px;
+}
+
+.skeleton-action {
+    width: 65px;
+    height: 28px;
+    border-radius: 6px;
+}
+
 @media (max-width: 600px) {
     .library-header {
         align-items: flex-start;

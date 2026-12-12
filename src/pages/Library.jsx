@@ -104,7 +104,44 @@ function Library() {
   }, []);
 
   if (loading) {
-    return <p>Loading idea...</p>;
+    return (
+      <div className='library'>
+        <div className='library-header'>
+          <div>
+            <div className='skeleton skeleton-title' />
+            <div className='skeleton skeleton-subtitle' />
+          </div>
+
+          <div className='skeleton skeleton-button' />
+        </div>
+
+        <div className='skeleton-search'>
+          <div className='skeleton skeleton-search-icon' />
+          <div className='skeleton skeleton-search-text' />
+        </div>
+
+        <div className='skeleton-idea-list'>
+          {Array.from({ length: 4 }).map((_, index) => (
+            <div
+              className='skeleton-idea-card'
+              key={index}>
+              <div className='skeleton-idea-top'>
+                <div className='skeleton skeleton-idea-title' />
+                <div className='skeleton skeleton-status' />
+              </div>
+
+              <div className='skeleton skeleton-description' />
+              <div className='skeleton skeleton-description short' />
+
+              <div className='skeleton-idea-footer'>
+                <div className='skeleton skeleton-date' />
+                <div className='skeleton skeleton-action' />
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    );
   }
 
   if (error) {

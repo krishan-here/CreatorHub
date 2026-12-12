@@ -47,7 +47,7 @@ function EventPreview({ event }) {
     <div className={`event-preview ${platformData?.className || ''}`}>
       <div className='event-preview-media'>
         {thumbnail ? (
-          <video
+          <img
             src={thumbnail}
             muted
             loop

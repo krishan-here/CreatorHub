@@ -11,13 +11,14 @@ import { AiFillInstagram } from 'react-icons/ai';
 import { FaFacebook, FaYoutube } from 'react-icons/fa6';
 import { useNavigate } from 'react-router-dom';
 
-import api from '../api/axios';
 import { IDEA_STATUSES } from '../constants/constants';
-import { getAllIdea } from '../services/idea.service';
+import { createContentSubmission, getAllIdea } from '../services/idea.service';
+import { uploadVideoDirect } from '../services/uploadToCloudinary';
 import './CreateContent.css';
 import { validateSchedule, validateStep } from './createContent.validation';
 
 const STEPS = ['Select Idea', 'Upload Video', 'Select Platform'];
+const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100 MB
 
 const PLATFORM_NAMES = {
   youtube: 'YouTube',
@@ -81,6 +82,8 @@ function CreateContent() {
   const [isSaving, setIsSaving] = useState(false);
   const [validationError, setValidationError] = useState('');
   const [isComplete, setIsComplete] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [submissionStage, setSubmissionStage] = useState('');
   const [savedAsScheduled, setSavedAsScheduled] = useState(false);
 
   // Fetch existing ideas
@@ -154,6 +157,12 @@ function CreateContent() {
     const file = e.target.files?.[0];
 
     if (file) {
+      if (file.size > MAX_VIDEO_SIZE) {
+        setValidationError(
+          'Video file is too large. Please select a video smaller than 100 MB.',
+        );
+        return;
+      }
       setSelectedVideo(file);
       setValidationError('');
     }
@@ -259,38 +268,49 @@ function CreateContent() {
       }
     }
 
+    setProgress(0);
+    setSubmissionStage('Preparing your upload...');
     setValidationError('');
     setIsSaving(true);
 
     try {
-      // 1. Upload video against the selected Idea
-      const formData = new FormData();
-      formData.append('file', selectedVideo);
-      formData.append('type', 'VIDEO');
+      // Stage 1: Upload video directly to Cloudinary
+      setSubmissionStage('Uploading your video...');
 
-      await api.post(`/idea/${selectedIdea.id}/media`, formData, {
-        headers: {
-          'Content-Type': undefined,
+      const uploadedAsset = await uploadVideoDirect(
+        selectedIdea.id,
+        selectedVideo,
+        setProgress,
+      );
+
+      // Stage 2: Submit Media + all platform Content records together
+      setSubmissionStage('Saving your content...');
+
+      const contents = selectedPlatforms.map((platform) => ({
+        ...getPlatformPayload(platform, isScheduled),
+        status: isScheduled ? 'SCHEDULED' : 'DRAFT',
+      }));
+
+      await createContentSubmission({
+        ideaId: selectedIdea.id,
+        media: {
+          publicId: uploadedAsset.publicId,
+          type: 'VIDEO',
         },
+        contents,
       });
 
-      // 2. Create content records
-      for (const platform of selectedPlatforms) {
-        const payload = getPlatformPayload(platform, isScheduled);
-        payload.ideaId = selectedIdea.id;
-
-        await api.post('/content', payload);
-      }
-
-      // 3. Show success screen
       setSavedAsScheduled(isScheduled);
       setIsComplete(true);
     } catch (error) {
       setValidationError(
-        error.message || 'Something went wrong while saving your content.',
+        error.response?.data?.message ||
+          error.message ||
+          'Something went wrong while saving your content.',
       );
     } finally {
       setIsSaving(false);
+      setSubmissionStage('');
     }
   }
 
@@ -332,7 +352,42 @@ function CreateContent() {
           );
         })}
       </div>
+      {/* Upload Progress Screen */}
+      {isSaving && (
+        <div className='upload-progress-screen'>
+          <div className='upload-progress-icon'>
+            <UploadCloud size={36} />
+          </div>
 
+          <h2>Preparing your content</h2>
+
+          <p>{submissionStage}</p>
+
+          {submissionStage === 'Uploading your video...' ? (
+            <>
+              <div className='progress-bar-container'>
+                <div
+                  className='progress-bar-fill'
+                  style={{ width: `${progress}%` }}
+                />
+              </div>
+
+              <div className='progress-details'>
+                <span>Uploading video</span>
+                <strong>{Math.round(progress)}%</strong>
+              </div>
+            </>
+          ) : (
+            <div className='progress-indeterminate'>
+              <div className='progress-indeterminate-fill' />
+            </div>
+          )}
+
+          <span className='upload-progress-note'>
+            Please don't close or refresh this page.
+          </span>
+        </div>
+      )}
       {/* Success Screen */}
       {isComplete && (
         <div className='creation-success'>
@@ -363,7 +418,7 @@ function CreateContent() {
       )}
 
       {/* Step 1: Select Idea */}
-      {!isComplete && currentStep === 1 && (
+      {!isComplete && !isSaving && currentStep === 1 && (
         <div className='composer-section'>
           <div className='section-heading'>
             <h2>Select an Idea</h2>
@@ -371,7 +426,20 @@ function CreateContent() {
           </div>
 
           {loadingIdeas ? (
-            <p>Loading ideas...</p>
+            <div className='idea-list-content idea-list-skeleton'>
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div
+                  className='idea-card skeleton-idea-card'
+                  key={index}>
+                  <div className='idea-card-content'>
+                    <div className='create-skeleton skeleton-idea-title' />
+                    <div className='create-skeleton skeleton-idea-description' />
+                    <div className='create-skeleton skeleton-idea-description short' />
+                    <div className='create-skeleton skeleton-idea-status' />
+                  </div>
+                </div>
+              ))}
+            </div>
           ) : ideasError ? (
             <p className='validation-error'>{ideasError}</p>
           ) : ideas.length === 0 ? (
@@ -412,7 +480,7 @@ function CreateContent() {
       )}
 
       {/* Step 2: Upload Video */}
-      {!isComplete && currentStep === 2 && (
+      {!isComplete && !isSaving && currentStep === 2 && (
         <div className='composer-section'>
           <div className='section-heading'>
             <h2>Upload Video</h2>
@@ -478,7 +546,7 @@ function CreateContent() {
       )}
 
       {/* Step 3: Select Platforms */}
-      {!isComplete && currentStep === 3 && (
+      {!isComplete && !isSaving && currentStep === 3 && (
         <div className='composer-section'>
           <div className='section-heading'>
             <h2>Select Platforms</h2>
@@ -773,12 +841,12 @@ function CreateContent() {
       )}
 
       {/* Validation Message */}
-      {!isComplete && validationError && (
+      {!isComplete && !isSaving && validationError && (
         <p className='validation-error'>{validationError}</p>
       )}
 
       {/* Navigation and Final Actions */}
-      {!isComplete && (
+      {!isComplete && !isSaving && (
         <div className='upload-actions'>
           {currentStep > 1 && (
             <button

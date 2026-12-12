@@ -1,17 +1,16 @@
 import express from 'express';
-
-import upload from '../config/multer.js';
 import {
   getIdeaMedia,
   getSingleMedia,
   postMedia,
-  removeMedia,
+  postMediaSign,
 } from '../controllers/media.controller.js';
 
 const router = express.Router({ mergeParams: true });
 
-router.route('/').post(upload.single('file'), postMedia).get(getIdeaMedia);
+router.route('/').post(postMedia).get(getIdeaMedia);
 
-router.route('/:mediaId').get(getSingleMedia).delete(removeMedia);
+router.route('/sign').get(postMediaSign);
 
+router.route('/:mediaId').get(getSingleMedia);
 export default router;

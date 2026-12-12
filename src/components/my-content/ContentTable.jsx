@@ -1,7 +1,6 @@
 import { Eye, Trash2, Video } from 'lucide-react';
 import { AiFillInstagram } from 'react-icons/ai';
 import { FaFacebook, FaYoutube } from 'react-icons/fa6';
-import { BASE_URL } from '../../constants/constants';
 
 function formatDate(date) {
   if (!date) return '—';
@@ -95,9 +94,9 @@ function ContentTable({
               <td>
                 <div className='content-title-cell'>
                   <div className='content-thumbnail'>
-                    {item.media.videoUrl ? (
-                      <video
-                        src={BASE_URL + item.media.videoUrl}
+                    {item.media.thumbnailUrl ? (
+                      <img
+                        src={item.media.thumbnailUrl}
                         muted
                         preload='metadata'
                       />

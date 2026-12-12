@@ -1,9 +1,8 @@
-import { unlink } from 'fs/promises';
-import path from 'path';
+import cloudinary from '../config/cloudinary.js';
 import prisma from '../db/prisma.js';
 import AppError from '../utils/AppError.js';
 
-export const createMedia = async (ideaId, file, type) => {
+export const createMedia = async (ideaId, data) => {
   const idea = await prisma.idea.findUnique({
     where: { id: ideaId },
   });
@@ -12,7 +11,7 @@ export const createMedia = async (ideaId, file, type) => {
     throw new AppError('Idea not found', 404);
   }
 
-  if (type == 'VIDEO') {
+  if (data.type === 'VIDEO') {
     const existingVideo = await prisma.media.findFirst({
       where: {
         ideaId,
@@ -24,15 +23,15 @@ export const createMedia = async (ideaId, file, type) => {
       throw new AppError('A video already exists for this idea', 409);
     }
   }
-
   return await prisma.media.create({
     data: {
-      ideaId: ideaId,
-      fileUrl: `/uploads/${file.filename}`,
-      fileName: file.originalname,
-      mimeType: file.mimetype,
-      fileSize: BigInt(file.size),
-      type,
+      ideaId,
+      fileUrl: data.fileUrl,
+      publicId: data.publicId,
+      fileName: data.fileName,
+      mimeType: data.mimeType,
+      fileSize: data.size,
+      type: data.type,
     },
   });
 };
@@ -40,9 +39,7 @@ export const createMedia = async (ideaId, file, type) => {
 export const getMediaByIdeaId = async (ideaId) => {
   return await prisma.media.findMany({
     where: { ideaId },
-    orderBy: {
-      createdAt: 'desc',
-    },
+    orderBy: { createdAt: 'desc' },
   });
 };
 
@@ -52,31 +49,30 @@ export const getMediaById = async (id) => {
   });
 };
 
-export const deleteMedia = async (id) => {
-  const media = await prisma.media.findUnique({
-    where: { id },
+export const deleteMediaByIdeaId = async (ideaId) => {
+  const idea = await prisma.idea.findUnique({
+    where: { id: ideaId },
+    include: { media: true },
   });
 
-  if (!media) {
-    throw new AppError('Media not found', 404);
+  if (!idea) {
+    throw new AppError('Idea not found', 404);
   }
 
-  const filePath = path.resolve(
-    process.cwd(),
-    media.fileUrl.replace(/^\/uploads\//, 'uploads/'),
-  );
+  for (const media of idea.media) {
+    // Delete the Cloudinary asset if it has a public ID.
+    if (media.publicId) {
+      const resourceType = media.mimeType?.startsWith('video/')
+        ? 'video'
+        : 'image';
 
-  // Delete database record first.
-  await prisma.media.delete({
-    where: { id },
-  });
-
-  // Then remove the physical file.
-  await unlink(filePath).catch((error) => {
-    if (error.code !== 'ENOENT') {
-      throw error;
+      await cloudinary.uploader.destroy(media.publicId, {
+        resource_type: resourceType,
+      });
     }
-  });
 
-  return media;
+    await prisma.media.delete({
+      where: { id: media.id },
+    });
+  }
 };

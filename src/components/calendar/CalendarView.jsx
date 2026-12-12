@@ -12,7 +12,6 @@ import '@fullcalendar/react/skeleton.css';
 import '@fullcalendar/react/themes/breezy/palettes/indigo.css';
 import '@fullcalendar/react/themes/breezy/theme.css';
 
-import { BASE_URL } from '../../constants/constants';
 import { getAllContent } from '../../services/idea.service';
 import './CalendarView.css';
 import EventPreview from './EventPreview';
@@ -70,8 +69,8 @@ function CalendarView() {
             extendedProps: {
               platform: item.platform,
               status: item.status.toLowerCase(),
-              thumbnail: item.media?.videoUrl
-                ? `${BASE_URL}${item.media.videoUrl}`
+              thumbnail: item.media?.thumbnailUrl
+                ? item.media.thumbnailUrl
                 : null,
               ideaTitle: item.idea.title,
             },
@@ -90,8 +89,50 @@ function CalendarView() {
 
   if (loading) {
     return (
-      <div className='calendar-container calendar-message'>
-        Loading calendar...
+      <div className='calendar-container calendar-loading'>
+        {/* Calendar toolbar */}
+        <div className='calendar-skeleton-toolbar'>
+          <div className='calendar-skeleton-controls'>
+            <div className='calendar-skeleton skeleton-nav' />
+            <div className='calendar-skeleton skeleton-nav' />
+            <div className='calendar-skeleton skeleton-today' />
+          </div>
+
+          <div className='calendar-skeleton skeleton-month-title' />
+
+          <div className='calendar-skeleton-views'>
+            <div className='calendar-skeleton skeleton-view-active' />
+            <div className='calendar-skeleton skeleton-view' />
+          </div>
+        </div>
+
+        {/* Weekday headings */}
+        <div className='calendar-skeleton-grid'>
+          {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+            <div
+              className='calendar-skeleton-weekday'
+              key={day}>
+              {day}
+            </div>
+          ))}
+
+          {/* Calendar days */}
+          {Array.from({ length: 35 }).map((_, index) => (
+            <div
+              className='calendar-skeleton-day'
+              key={index}>
+              <div className='calendar-skeleton skeleton-day-number' />
+
+              {index % 3 !== 0 && (
+                <div className='calendar-skeleton skeleton-event' />
+              )}
+
+              {index % 4 === 0 && (
+                <div className='calendar-skeleton skeleton-event secondary' />
+              )}
+            </div>
+          ))}
+        </div>
       </div>
     );
   }

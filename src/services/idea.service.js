@@ -46,3 +46,15 @@ export const deleteContent = async (id) => {
   const response = await api.delete(`/content/${id}`);
   return response.data.data;
 };
+
+// ======= For media upload =========
+
+export const getMediaSign = async (ideaId) => {
+  const response = await api.get(`idea/${ideaId}/media/sign`);
+  return response.data.data;
+};
+
+export const createContentSubmission = async (data) => {
+  const response = await api.post('/content/submission', data);
+  return response.data.data;
+};

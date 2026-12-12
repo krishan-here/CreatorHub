@@ -5,6 +5,7 @@ import {
   getIdeaById as getIdeaByIdService,
   updateIdea as updateIdeaService,
 } from '../services/idea.service.js';
+import { deleteMediaByIdeaId } from '../services/media.service.js';
 
 import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
@@ -52,6 +53,7 @@ export const patchIdea = asyncHandler(async (req, res) => {
 });
 
 export const removeIdea = asyncHandler(async (req, res) => {
+  await deleteMediaByIdeaId(req.params.id); // Delete associated media first
   await deleteIdeaService(req.params.id);
 
   res.status(200).json({

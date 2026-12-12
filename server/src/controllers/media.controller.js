@@ -1,50 +1,51 @@
-import { unlink } from 'fs/promises';
+import { randomUUID } from 'crypto';
+import cloudinary from '../config/cloudinary.js';
 
 import {
   createMedia as createMediaService,
-  deleteMedia as deleteMediaService,
   getMediaByIdeaId as getMediaByIdeaIdService,
   getMediaById as getMediaByIdService,
 } from '../services/media.service.js';
-import { uploadMediaSchema } from '../validators/media.validator.js';
 
 import AppError from '../utils/AppError.js';
 import asyncHandler from '../utils/asyncHandler.js';
 
+export const postMediaSign = asyncHandler(async (req, res) => {
+  const timestamp = Math.round(Date.now() / 1000);
+  const folder = 'creatorhub/media';
+  const public_id = `${req.params.ideaId}_${randomUUID()}`;
+
+  const paramsToSign = {
+    timestamp,
+    folder,
+    public_id,
+  };
+
+  const signature = cloudinary.utils.api_sign_request(
+    paramsToSign,
+    process.env.CLOUDINARY_API_SECRET,
+  );
+
+  res.status(201).json({
+    success: true,
+    message: 'Media signature generated successfully',
+    data: {
+      signature,
+      timestamp,
+      folder,
+      public_id,
+      cloudName: process.env.CLOUDINARY_CLOUD_NAME,
+      apiKey: process.env.CLOUDINARY_API_KEY,
+    },
+  });
+});
+
 export const postMedia = asyncHandler(async (req, res) => {
-  if (!req.file) {
-    throw new AppError('Please select a file', 400);
-  }
-
-  const validation = uploadMediaSchema.safeParse(req.body);
-
-  if (!validation.success) {
-    await unlink(req.file.path).catch(() => {});
-
-    throw new AppError('Invalid media type', 400);
-  }
-
-  let media;
-
-  try {
-    media = await createMediaService(
-      req.params.ideaId,
-      req.file,
-      validation.data.type,
-    );
-  } catch (error) {
-    // Remove the uploaded file if database creation fails.
-    await unlink(req.file.path).catch(() => {});
-    throw error;
-  }
+  await createMediaService(req.params.ideaId, req.body);
 
   res.status(201).json({
     success: true,
     message: 'Media uploaded successfully',
-    data: {
-      ...media,
-      fileSize: media.fileSize.toString(),
-    },
   });
 });
 
@@ -73,20 +74,5 @@ export const getSingleMedia = asyncHandler(async (req, res) => {
       ...media,
       fileSize: media.fileSize.toString(),
     },
-  });
-});
-
-export const removeMedia = asyncHandler(async (req, res) => {
-  const media = await getMediaByIdService(req.params.mediaId);
-
-  if (!media || media.ideaId !== req.params.ideaId) {
-    throw new AppError('Media not found', 404);
-  }
-
-  await deleteMediaService(req.params.mediaId);
-
-  res.status(200).json({
-    success: true,
-    message: 'Media deleted successfully',
   });
 });

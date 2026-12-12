@@ -182,7 +182,73 @@ function Content() {
     fetchContent();
   }, []);
   if (loading) {
-    return <p>Loading content...</p>;
+    return (
+      <div className='my-content-page'>
+        {/* Header */}
+        <div className='my-content-header'>
+          <div>
+            <div className='content-skeleton skeleton-heading' />
+            <div className='content-skeleton skeleton-subheading' />
+          </div>
+
+          <div className='content-skeleton skeleton-create-btn' />
+        </div>
+
+        <div className='my-content-container'>
+          {/* Status filters */}
+          <div className='content-skeleton-statuses'>
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                className='content-skeleton skeleton-status-tab'
+                key={index}
+              />
+            ))}
+          </div>
+
+          {/* Search and filters */}
+          <div className='content-skeleton-toolbar'>
+            <div className='content-skeleton skeleton-search-input' />
+            <div className='content-skeleton skeleton-filter' />
+            <div className='content-skeleton skeleton-filter' />
+          </div>
+
+          {/* Content table */}
+          <div className='content-skeleton-table'>
+            {/* Table header */}
+            <div className='content-skeleton-table-header'>
+              {Array.from({ length: 6 }).map((_, index) => (
+                <div
+                  className='content-skeleton skeleton-table-heading'
+                  key={index}
+                />
+              ))}
+            </div>
+
+            {/* Table rows */}
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                className='content-skeleton-table-row'
+                key={index}>
+                <div className='content-skeleton skeleton-checkbox' />
+
+                <div className='skeleton-content-info'>
+                  <div className='content-skeleton skeleton-thumbnail' />
+                  <div className='skeleton-content-text'>
+                    <div className='content-skeleton skeleton-row-title' />
+                    <div className='content-skeleton skeleton-row-subtitle' />
+                  </div>
+                </div>
+
+                <div className='content-skeleton skeleton-platform' />
+                <div className='content-skeleton skeleton-row-status' />
+                <div className='content-skeleton skeleton-row-date' />
+                <div className='content-skeleton skeleton-row-actions' />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    );
   }
 
   if (error) {

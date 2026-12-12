@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { AiFillInstagram } from 'react-icons/ai';
 import { FaFacebook, FaYoutube } from 'react-icons/fa6';
 
-import { BASE_URL, CONTENT_STATUSES } from '../../constants/constants';
+import { CONTENT_STATUSES } from '../../constants/constants';
 import './ContentDetailsModal.css';
 
 const platformInfo = {
@@ -61,7 +61,7 @@ function ContentDetailsModal({ content, onClose, onDelete, onSave }) {
     });
   }, [content]);
 
-  const videoUrl = BASE_URL + content.media.videoUrl || '';
+  const videoUrl = content.media.videoUrl || '';
 
   function handleChange(e) {
     const { name, value } = e.target;

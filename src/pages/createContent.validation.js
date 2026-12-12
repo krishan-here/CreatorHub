@@ -10,6 +10,13 @@ export function validateStep(
     return 'Please upload a video first.';
   }
 
+  if (step === 2 && selectedVideo) {
+    const MAX_VIDEO_SIZE = 100 * 1024 * 1024; // 100 MB
+    if (selectedVideo.size > MAX_VIDEO_SIZE) {
+      return 'Video file is too large. Please select a video smaller than 100 MB.';
+    }
+  }
+
   if (step === 3) {
     if (selectedPlatforms.length === 0) {
       return 'Please select at least one platform.';

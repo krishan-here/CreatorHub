@@ -38,6 +38,7 @@ model Idea {
 model Media {
   id        String   @id @default(uuid())
   ideaId    String
+  publicId   String?
   fileUrl   String
   type      MediaType
   fileName  String?
